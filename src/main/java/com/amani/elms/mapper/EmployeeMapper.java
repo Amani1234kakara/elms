@@ -30,6 +30,8 @@ public class EmployeeMapper {
 
         employee.setGender(entity.getGender());
 
+        employee.setRole(entity.getRole());
+
         employee.setSalary(entity.getSalary());
 
         return employee;
@@ -56,6 +58,8 @@ public EmployeeDTO toDTO(Employee employee){
     employeeDTO.setDateOfBirth(employee.getDateOfBirth());
 
     employeeDTO.setGender(employee.getGender());
+
+    employeeDTO.setRole(employee.getRole());
 
     employeeDTO.setSalary(employee.getSalary());
 

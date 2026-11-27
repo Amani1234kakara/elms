@@ -36,13 +36,14 @@ public class Employee {
 
     private String gender;
 
+    private String role;
+
     @ManyToOne
     private Employee reporter;
 
     private Boolean active;
 
     private BigDecimal salary;
-
 
 
 

@@ -27,6 +27,11 @@ public class EmployeeServiceImpl  implements EmployeeService{
   @Override
     public EmployeeDTO CreateEmployee(EmployeeDTO employeeDTO){
 
+      Long nextNumber = employeeRepository.getNextEmployeeCode();
+
+      employeeDTO.setEmployeeCode(String.format("EMP%03d", nextNumber));
+
+
       Employee employee = employeeRepository.save(
               employeeMapper.toEntity(employeeDTO)
       );
@@ -58,7 +63,9 @@ public class EmployeeServiceImpl  implements EmployeeService{
        employee.setJoiningDate(employeeDTO.getJoiningDate());
        employee.setDateOfBirth(employeeDTO.getDateOfBirth());
        employee.setGender(employeeDTO.getGender());
+       employee.setRole(employeeDTO.getRole());
        employee.setSalary(employeeDTO.getSalary());
+
 
        return employeeMapper.toDTO(employeeRepository.save(employee));
    }
@@ -73,7 +80,8 @@ public class EmployeeServiceImpl  implements EmployeeService{
 
    @Override
     public List<EmployeeDTO> GetAllEmployees(){
-       List<Employee> employees = employeeRepository.findAll();
+
+       List<Employee> employees = employeeRepository.findAllByOrderByEmployeeCodeAsc();
 
        return employees.stream().map(employeeMapper::toDTO).toList();
 

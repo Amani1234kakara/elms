@@ -30,6 +30,8 @@ public class EmployeeDTO {
 
     private String gender;
 
+    private String role;
+
     private UUID reporterId;
 
     private BigDecimal salary;
